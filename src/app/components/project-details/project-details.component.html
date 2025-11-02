@@ -1,0 +1,39 @@
+<div class="project-details-container">
+  <ng-container *ngFor="let item of items || []; let i = index; let isEven = even">
+    <section #section class="project-section fade-in" [class.alt-layout]="!isEven" [attr.data-index]="i">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6" [class.order-lg-2]="!isEven">
+            <div class="section-image" *ngIf="item.imageUrl">
+              <img 
+                [src]="item.imageUrl" 
+                [alt]="item.name" 
+                class="img-fluid"
+                loading="lazy"
+                (load)="onImageLoad($event)"
+                (error)="onImageError($event)"
+                [class.loaded]="imageLoadedStates[i]">
+              <div class="image-overlay"></div>
+              <div class="image-loader" *ngIf="!imageLoadedStates[i]">
+                <div class="loader-spinner"></div>
+              </div>
+            </div>
+            <div class="section-image-placeholder" *ngIf="!item.imageUrl">
+              <div class="placeholder-content">
+                <span>{{ item.name }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-6" [class.order-lg-1]="!isEven">
+            <div class="section-content">
+              <h2 class="section-title">{{ item.name }}</h2>
+              <div class="section-description" [innerHTML]="item.description"></div>
+              <div class="section-param" *ngIf="item.param1" [innerHTML]="item.param1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</div>
